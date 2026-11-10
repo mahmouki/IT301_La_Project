@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .incorrect {
+      color: red;
+    }
+    .correct {
+      color: green;
+    }
+    #password-rules {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.9em;
+    }
+    .rule-item {
+      color: red;
+    }
+    .rule-item.valid {
+      color: green;
+    }
+    #passwordRules{
+            display: none;
+    }
+
+    </style>
+</head>
+<body>
+    
+    <h1>Registration Form</h1>
+
+  <form id="myForm">
+    <div>
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Ex:Jared" required>
+    </div>
+    <br>
+    <div>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Ex:Jaredtp@gmail.com" required>
+    </div>
+    <br>
+    <div>
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Ex:Jaredrules123!" required>
+
+     <div id="passwordRules">
+        <p id="ruleLength" class="rule-item">At least 6 characters</p>
+        <p id="ruleSpecial" class="rule-item">Must include a special character (!@#$...)</p>
+        <p id="ruleUpper" class="rule-item">Must include an uppercase letter (A-Z)</p>
+      </div>
+    </div>
+    <button type="submit">Submit</button>
+
+    <p id="result"></p>
+
+    <script>
+        const password = document.getElementById('password');
+        const passwordRules = document.getElementById('passwordRules');
+        const ruleLength = document.getElementById('ruleLength');
+        const ruleSpecial = document.getElementById('ruleSpecial');
+        const ruleUpper = document.getElementById('ruleUpper');
+        const result = document.getElementById('result');
+
+        password.addEventListener('focus', () => {
+        passwordRules.style.display = 'block';
+    });
+
+        password.addEventListener('input', () => {
+            const value = password.value;
+
+            const isLongEnough = value.length >= 6;
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(value);
+            const hasUpper = /[A-Z]/.test(value);
+
+            ruleLength.classList.toggle('valid', isLongEnough);
+            ruleSpecial.classList.toggle('valid', hasSpecial);
+            ruleUpper.classList.toggle('valid', hasUpper);
+
+     });
+
+    document.getElementById('myForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      window.location.href = "success.html";
+    });
+
+
+
+    
+    </script>
+  </form>
+    
+</body>
+</html>
