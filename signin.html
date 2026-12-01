@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <style>
+      .incorrect {
+        color: red;
+      }
+      .correct {
+        color: green;
+      }
+    </style>
+</head>
+<body>
+    <h1>Sign In</h1>
+
+    <form id="signInForm">
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Ex: Jaredtp@gmail.com" required>
+      </div>
+      <br>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <br>
+      <button type="submit">Sign In</button>
+    </form>
+
+    <p id="result"></p>
+    <p><a href="faculty.html">Need an account? Register here</a></p>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDlqQeZ82rUL2cyTEpPUIusN2utaoDqr0k",
+      authDomain: "lab17-6eb05.firebaseapp.com",
+      projectId: "lab17-6eb05",
+      storageBucket: "lab17-6eb05.firebasestorage.app",
+      messagingSenderId: "618548704219",
+      appId: "1:618548704219:web:b5ab4dc4e188b61150adfe",
+      measurementId: "G-MZ49KBP3CE"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const signInForm = document.getElementById("signInForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const result = document.getElementById("result");
+
+    signInForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      result.textContent = "";
+      result.className = "";
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+        window.location.href = "students.html";
+      } catch (error) {
+        console.error(error);
+        result.textContent = "Incorrect Username or Password";
+        result.className = "incorrect";
+      }
+    });
+    </script>
+</body>
+</html>

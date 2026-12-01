@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data</title>
+</head>
+<body>
+
+    <h2 id="studentName">Template</h2>
+<p>Grade: <span id="studentGrade"></span></p>
+<button id="signOutBtn" type="button">Sign Out</button>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDlqQeZ82rUL2cyTEpPUIusN2utaoDqr0k",
+  authDomain: "lab17-6eb05.firebaseapp.com",
+  projectId: "lab17-6eb05",
+  storageBucket: "lab17-6eb05.firebasestorage.app",
+  messagingSenderId: "618548704219",
+  appId: "1:618548704219:web:b5ab4dc4e188b61150adfe",
+  measurementId: "G-MZ49KBP3CE"
+};
+
+
+// Connect to Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Connect to Authentication and Firestore
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+
+document.getElementById("signOutBtn").addEventListener("click", async () => {
+    await auth.signOut();
+    window.location.href = "signin.html";
+});
+
+auth.onAuthStateChanged(async function(user) {
+    if (user === null) {
+        window.location.href = "signin.html";
+        return;
+    }
+    
+
+    try {
+        const snapshot = await db.collection("students")
+                                 .doc(user.uid)
+                                 .get();
+
+        if (snapshot.exists) {
+            const data = snapshot.data();
+            document.getElementById("studentName").textContent = data.name;
+            document.getElementById("studentGrade").textContent = data.grade;
+        } else {
+            console.log("Student record not found.");
+        }
+    } catch (error) {
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html> 
